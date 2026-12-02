@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <title>Kabel Ombori — Demontaj nazorati</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%234F46E5%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Cellipse cx=%2712%27 cy=%275%27 rx=%277%27 ry=%272.5%27/%3E%3Cellipse cx=%2712%27 cy=%2719%27 rx=%277%27 ry=%272.5%27/%3E%3Cpath d=%27M5 5v14M19 5v14M8 12c2.500 1.200 5.500 1.200 8 0%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -400,30 +402,182 @@
     .backup-actions .btn { flex: 1 1 100%; justify-content: center; }
     .toast { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
   }
+
+  /* ================= YANGI DIZAYN (v3) ================= */
+  :root {
+    --bg-1: #F1F4FB; --bg-2: #F1F4FB; --bg-3: #F1F4FB;
+    --ink: #0F172A; --muted: #64748B;
+    --glass: #FFFFFF; --glass-strong: #FFFFFF;
+    --glass-border: rgba(15,23,42,0.07); --hairline: rgba(15,23,42,0.09);
+    --accent: #4F46E5; --accent-ink: #FFFFFF;
+    --ok: #10B981; --warn: #F59E0B; --danger: #EF4444;
+    --bar-track: rgba(100,116,139,0.18); --focus: #4F46E5;
+    --shadow: 0 1px 2px rgba(15,23,42,0.05), 0 8px 24px rgba(15,23,42,0.06);
+    --shadow-lg: 0 18px 50px rgba(15,23,42,0.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg-1: #0B1020; --bg-2: #0B1020; --bg-3: #0B1020;
+      --ink: #E8ECF8; --muted: #94A3B8;
+      --glass: #141A2E; --glass-strong: #19203A;
+      --glass-border: rgba(255,255,255,0.07); --hairline: rgba(255,255,255,0.10);
+      --accent: #818CF8; --accent-ink: #0B1020;
+      --bar-track: rgba(255,255,255,0.12); --focus: #818CF8;
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg-1: #0B1020; --bg-2: #0B1020; --bg-3: #0B1020; --ink: #E8ECF8; --muted: #94A3B8;
+    --glass: #141A2E; --glass-strong: #19203A; --glass-border: rgba(255,255,255,0.07); --hairline: rgba(255,255,255,0.10);
+    --accent: #818CF8; --accent-ink: #0B1020; --bar-track: rgba(255,255,255,0.12);
+  }
+  body { background: var(--bg-1); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  .bg-blobs, .bg-decor { display: none !important; }
+  .sidebar, .card, .summary-cell, table.ledger, .empty, .topbar, .toast, .filters select, .filters input, .order-tile {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+
+  /* Yon panel */
+  .sidebar { background: linear-gradient(170deg, #1E1B4B 0%, #312E81 60%, #3730A3 100%); border: none; color: #fff; border-radius: 26px; box-shadow: 0 20px 50px rgba(49,46,129,0.35); }
+  .brand { border-bottom-color: rgba(255,255,255,0.14); }
+  .brand-mark { background: linear-gradient(145deg, #A5B4FC, #6366F1); box-shadow: 0 4px 14px rgba(99,102,241,0.5); }
+  .brand-text { color: #fff; } .brand-sub { color: rgba(255,255,255,0.6); }
+  .navlink { color: rgba(255,255,255,0.72); padding: 11px 14px; }
+  .navlink .dot { background: rgba(255,255,255,0.7); }
+  .navlink:hover { background: rgba(255,255,255,0.10); color: #fff; }
+  .navlink.active { background: #fff; color: #312E81; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+  .navlink.active .dot { background: #4F46E5; }
+  .sidebar-foot { color: rgba(255,255,255,0.55); border-top-color: rgba(255,255,255,0.14); }
+
+  .page-container { max-width: 1100px; }
+  .page-head h1 { font-size: 28px; font-weight: 800; }
+
+  /* Hero */
+  .hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 32px; margin-bottom: 22px; border-radius: 26px; color: #fff;
+    background: radial-gradient(600px 240px at 90% 0%, rgba(255,255,255,0.18), transparent 60%), linear-gradient(120deg, #4338CA, #7C3AED 70%, #A855F7);
+    box-shadow: 0 20px 50px rgba(79,70,229,0.35); }
+  .hero-kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; font-weight: 700; }
+  .hero h1 { margin: 6px 0 8px; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero p { margin: 0; max-width: 46ch; opacity: .9; font-size: 14.5px; }
+  .hero-ring { --p: 0; flex-shrink: 0; width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+    background: conic-gradient(#fff calc(var(--p) * 1%), rgba(255,255,255,0.22) 0); position: relative; }
+  .hero-ring::before { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: #4F2FC9; }
+  .hero-ring > div { position: relative; z-index: 1; line-height: 1.1; }
+  .hero-ring b { font-size: 28px; font-weight: 800; display: block; } .hero-ring small { font-size: 10.5px; opacity: .8; }
+
+  /* Ko'rsatkich kartalari */
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 30px; }
+  .stat-card { display: flex; gap: 14px; align-items: center; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); }
+  .stat-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; flex-shrink: 0; }
+  .c-blue { background: rgba(59,130,246,.15); } .c-green { background: rgba(16,185,129,.16); } .c-amber { background: rgba(245,158,11,.18); } .c-violet { background: rgba(139,92,246,.17); }
+  .stat-val { font-size: 28px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+  .stat-label { font-size: 13px; font-weight: 650; margin-top: 4px; }
+  .stat-cap { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+
+  /* Tuman kartalari va filtr */
+  .tuman-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .tuman-card { text-align: left; display: flex; flex-direction: column; gap: 6px; cursor: pointer; padding: 18px; border-radius: 20px; background: var(--glass); color: var(--ink);
+    border: 1px solid var(--glass-border); box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+  @media (hover: hover) { .tuman-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-lg); } }
+  .tuman-card.unk { border-style: dashed; }
+  .tuman-name { font-weight: 700; font-size: 14.5px; }
+  .tuman-count { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .tuman-count small { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+  .tuman-meta { font-size: 12px; color: var(--muted); }
+  .tuman-card .progress-cell { min-width: 0; }
+  .tuman-chip { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 650; background: rgba(79,70,229,.12); color: var(--accent); white-space: nowrap; }
+  .tuman-chip.unk { background: rgba(100,116,139,.15); color: var(--muted); }
+  .tuman-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tuman-pill { border: 1px solid var(--hairline); background: var(--glass); color: var(--ink); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .tuman-pill b { margin-left: 4px; font-size: 11.5px; padding: 1px 7px; border-radius: 99px; background: rgba(100,116,139,.15); }
+  .tuman-pill.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; box-shadow: 0 6px 16px rgba(79,70,229,.3); }
+  .tuman-pill.active b { background: rgba(255,255,255,.25); }
+  .order-tile { grid-template-rows: 1fr auto auto; }
+  .order-tile-tuman { font-size: 11px; text-align: center; color: var(--muted); font-weight: 600; }
+  .order-tile.selected .order-tile-tuman { color: rgba(255,255,255,.85); }
+
+  /* Qadamlar */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .step { text-align: left; cursor: pointer; display: grid; grid-template-columns: 38px 1fr; column-gap: 12px; align-items: center; padding: 16px; border-radius: 18px;
+    background: var(--glass); color: var(--ink); border: 1px solid var(--glass-border); box-shadow: var(--shadow); }
+  .step b { grid-row: span 2; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-size: 16px; }
+  .step span { font-weight: 700; } .step small { color: var(--muted); font-size: 12px; }
+
+  /* Jadval, karta, tugmalar */
+  .card, table.ledger, .summary-cell { border-radius: 20px; }
+  table.ledger th { background: rgba(100,116,139,0.07); color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; padding: 12px 14px; }
+  table.ledger tbody tr:hover { background: rgba(79,70,229,0.05); }
+  .block-title h2 { font-size: 16px; font-weight: 750; }
+  .btn.primary { box-shadow: 0 6px 16px rgba(79,70,229,0.32); }
+  .navlink.active, .topbar button.active { box-shadow: none; }
+  .topbar button.active { background: var(--accent); color: var(--accent-ink); }
+  .bar-fill { background: linear-gradient(90deg, #34D399, #10B981); }
+  .field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 0; background: var(--glass); }
+
+  @media (max-width: 820px) {
+    .hero { flex-direction: column-reverse; align-items: flex-start; padding: 22px; gap: 16px; }
+    .hero h1 { font-size: 26px; }
+    .hero-ring { width: 104px; height: 104px; } .hero-ring b { font-size: 23px; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat-card { padding: 14px; gap: 10px; flex-direction: column; align-items: flex-start; }
+    .stat-val { font-size: 24px; }
+    .steps { grid-template-columns: 1fr; }
+    .tuman-pill { padding: 7px 11px; font-size: 12.5px; }
+  }
+
+
+  /* ===== Chizilgan belgilar, sanash va telefon ===== */
+  svg.ic { display: inline-block; vertical-align: -3px; flex-shrink: 0; }
+  .navlink svg.ic { width: 19px; height: 19px; opacity: .9; }
+  .brand-mark { display: grid; place-items: center; }
+  .stat-ico svg.ic { width: 24px; height: 24px; }
+  .c-blue { color: #3B82F6; } .c-green { color: #10B981; } .c-amber { color: #F59E0B; } .c-violet { color: #8B5CF6; }
+  .tuman-name { display: flex; align-items: center; gap: 6px; color: var(--accent); }
+  .tuman-chip svg.ic { vertical-align: -1px; margin-right: 2px; }
+  .btn svg.ic { width: 15px; height: 15px; vertical-align: -2px; }
+  summary svg.ic { vertical-align: -2px; margin-right: 2px; }
+  .sdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: 0; }
+  .sdot.ok { background: var(--ok); box-shadow: 0 0 0 3px rgba(16,185,129,.22); }
+  .sdot.warn { background: var(--warn); box-shadow: 0 0 0 3px rgba(245,158,11,.25); }
+  .hero { position: relative; overflow: hidden; }
+  .hero-art { position: absolute; right: 170px; bottom: -18px; width: 150px; height: 150px; color: #fff; opacity: .13; pointer-events: none; }
+  .hero-text, .hero-ring { position: relative; z-index: 1; }
+  .hero-ring b, .stat-val, .tuman-count, .pct { font-variant-numeric: tabular-nums; }
+  html, body { overflow-x: hidden; }
+  main, .page-container { min-width: 0; }
+
+  @media (max-width: 820px) {
+    .topbar button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px 2px; font-size: 10.5px; line-height: 1.1; }
+    .topbar button svg.ic { width: 21px; height: 21px; }
+    .topbar button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .hero-art { right: -14px; bottom: -22px; width: 130px; height: 130px; }
+    .order-tile { aspect-ratio: auto !important; min-height: 112px; padding: 12px; }
+    .order-tile-num { font-size: 22px; }
+    .tuman-bar { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px 14px; padding: 2px 14px 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .tuman-bar::-webkit-scrollbar { display: none; }
+    .tuman-pill { flex-shrink: 0; white-space: nowrap; }
+    .tuman-grid { grid-template-columns: 1fr; }
+    .block-title { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .form-actions .btn, .backup-actions .btn { flex: 1 1 100%; justify-content: center; }
+    .order-grid-wrap.split .order-detail-panel { width: 100%; }
+    .filters { gap: 8px; }
+    .view-toggle { align-self: flex-start; }
+    .detail-toggle .sub-table, .order-detail-panel { overflow-x: auto; }
+  }
+  @media (max-width: 380px) {
+    .stat-card { padding: 12px; } .stat-val { font-size: 21px; } .stat-label { font-size: 12px; }
+    .hero { padding: 18px; } .hero h1 { font-size: 23px; }
+    .topbar button { font-size: 9.5px; }
+  }
+
+  @media (max-width: 820px) {
+    .topbar { padding: 6px 4px; gap: 0; }
+    .topbar button { border-radius: 14px; font-size: 9.8px; white-space: nowrap; padding: 7px 0; min-width: 0; letter-spacing: -0.01em; }
+    .topbar button span { overflow: visible; text-overflow: clip; }
+  }
 </style>
 </head>
 <body>
-
-<div id="loginScreen" class="login-screen">
-  <div class="login-blobs" aria-hidden="true">
-    <span class="lblob lblob-pink"></span>
-    <span class="lblob lblob-green"></span>
-    <span class="lblob lblob-blue"></span>
-  </div>
-  <form class="login-card" id="loginForm">
-    <h1>Login</h1>
-    <div class="field">
-      <label for="loginUser">Login</label>
-      <input id="loginUser" type="text" autocomplete="username" placeholder="login" required>
-    </div>
-    <div class="field">
-      <label for="loginPass">Parol</label>
-      <input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••" required>
-    </div>
-    <div class="form-error" id="loginError">Login yoki parol noto'g'ri.</div>
-    <button type="submit" class="btn primary" style="width:100%;justify-content:center;">Kirish</button>
-  </form>
-</div>
 
 <div class="bg-blobs" aria-hidden="true">
   <span class="blob blob-1"></span>
@@ -452,25 +606,24 @@
 <div class="shell app-hidden" id="appShell">
   <aside class="sidebar">
     <div class="brand">
-      <span class="brand-mark"></span>
+      <span class="brand-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><ellipse cx="12" cy="19" rx="7" ry="2.5"/><path d="M5 5v14M19 5v14"/><path d="M8 8.5c2.5 1.2 5.5 1.2 8 0M8 12c2.5 1.2 5.5 1.2 8 0M8 15.5c2.5 1.2 5.5 1.2 8 0"/></svg></span>
       <span><span class="brand-text">Kabel Ombori</span><span class="brand-sub">Demontaj material nazorati</span></span>
     </div>
     <nav class="navlist" id="sidebarNav">
-      <button class="navlink" data-view="dashboard"><span class="dot"></span>Bosh sahifa</button>
-      <button class="navlink" data-view="orders"><span class="dot"></span>Farmoyishlar</button>
-      <button class="navlink" data-view="receipts"><span class="dot"></span>Kirimlar</button>
-      <button class="navlink" data-view="materials"><span class="dot"></span>Materiallar</button>
-      <button class="navlink" data-view="backup"><span class="dot"></span>Zaxira nusxa</button>
+      <button class="navlink" data-view="dashboard"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Bosh sahifa</button>
+      <button class="navlink" data-view="orders"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Farmoyishlar</button>
+      <button class="navlink" data-view="receipts"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/></svg>Kirimlar</button>
+      <button class="navlink" data-view="materials"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Materiallar</button>
+      <button class="navlink" data-view="backup"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5 4.5 4.5 0 0 1 17.5 18z"/><path d="M12 11v6m0-6l-2.5 2.5M12 11l2.5 2.5"/></svg>Zaxira nusxa</button>
     </nav>
     <div class="sidebar-foot" id="storageStatus">Saqlash rejimi aniqlanmoqda...</div>
-    <button class="btn ghost small" id="logoutBtn" style="margin-top:8px;">Chiqish</button>
   </aside>
   <div class="topbar" id="topbarNav">
-    <button data-view="dashboard">Bosh sahifa</button>
-    <button data-view="orders">Farmoyishlar</button>
-    <button data-view="receipts">Kirimlar</button>
-    <button data-view="materials">Materiallar</button>
-    <button data-view="backup">Zaxira nusxa</button>
+    <button data-view="dashboard"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Bosh sahifa</span></button>
+    <button data-view="orders"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span>Farmoyishlar</span></button>
+    <button data-view="receipts"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/></svg><span>Kirimlar</span></button>
+    <button data-view="materials"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>Materiallar</span></button>
+    <button data-view="backup"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5 4.5 4.5 0 0 1 17.5 18z"/><path d="M12 11v6m0-6l-2.5 2.5M12 11l2.5 2.5"/></svg><span>Zaxira nusxa</span></button>
   </div>
   <main id="mainContent"></main>
 </div>
@@ -548,6 +701,7 @@
     });
     return "\uD83D\uDCC4 " + o.raqam + "-farmoyish\n" +
       "\uD83D\uDCC5 Sana: " + fmtDate(o.sana) + "\n" +
+      "\uD83D\uDCCD Tuman: " + tumanOf(o) + "\n" +
       (o.izoh ? "\uD83D\uDCCD Izoh: " + o.izoh + "\n" : "") +
       "\uD83D\uDCCA Holat: " + orderStatus(o).label + " (" + orderAvgPct(o) + "%)\n\n" +
       "Materiallar:\n" + lines.join("\n");
@@ -819,6 +973,7 @@
     orderFormRows: [{ nomi: "", miqdor: "" }],
     showTrash: false,
     orderSearch: "",
+    orderTuman: "",
     orderSortDir: "desc",
     orderViewMode: "list",
     orderGridSelected: null,
@@ -837,6 +992,31 @@
   function iconPdf() { return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>'; }
   function iconDownload() { return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'; }
 
+  var ICONS = {
+    home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    send: '<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
+    inbox: '<path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/>',
+    box: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
+    cloud: '<path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5 4.5 4.5 0 0 1 17.5 18z"/><path d="M12 11v6m0-6l-2.5 2.5M12 11l2.5 2.5"/>',
+    trash: '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/>'
+  };
+  function svgi(name, size) {
+    var z = size || 18;
+    return '<svg class="ic" width="' + z + '" height="' + z + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + '</svg>';
+  }
+  var TUMANLAR = ["Buxoro tuman", "Kogon tuman", "Qorovulbozor tuman"];
+  var NOMALUM = "Noma'lum";
+  function tumanOf(o) { return (o && TUMANLAR.indexOf(o.tuman) > -1) ? o.tuman : NOMALUM; }
+  function tumanChip(o) { var t = tumanOf(o); return '<span class="tuman-chip' + (t === NOMALUM ? ' unk' : '') + '">' + svgi("pin", 12) + ' ' + esc(t) + '</span>'; }
+  function tumanOptionsHtml(sel) {
+    return '<option value=""' + (!sel ? ' selected' : '') + '>Noma\'lum (tanlanmagan)</option>' +
+      TUMANLAR.map(function (t) { return '<option value="' + t + '"' + (t === sel ? ' selected' : '') + '>' + t + '</option>'; }).join("");
+  }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 
   var UNITS = { m: "metr", dona: "dona", kg: "kg" };
@@ -870,7 +1050,7 @@
   // ---------- doc <-> object mapping ----------
   function docToOrder(doc) {
     var d = doc.data() || {};
-    return { id: doc.id, raqam: d.raqam || "", sana: d.sana || "", izoh: d.izoh || "", deleted: !!d.deleted, hujjatFayl: d.hujjatFayl || null, materiallar: Array.isArray(d.materiallar) ? d.materiallar : [] };
+    return { id: doc.id, raqam: d.raqam || "", sana: d.sana || "", izoh: d.izoh || "", tuman: d.tuman || "", deleted: !!d.deleted, hujjatFayl: d.hujjatFayl || null, materiallar: Array.isArray(d.materiallar) ? d.materiallar : [] };
   }
   function docToReceipt(doc) {
     var d = doc.data() || {};
@@ -1021,7 +1201,7 @@
       };
       wipeAll().then(function () {
         return Promise.all(
-          data.farmoyishlar.map(function (o) { return dbHandle.collection("farmoyishlar").add({ raqam: o.raqam, sana: o.sana, izoh: o.izoh || "", deleted: !!o.deleted, hujjatFayl: o.hujjatFayl || null, materiallar: o.materiallar || [] }); })
+          data.farmoyishlar.map(function (o) { return dbHandle.collection("farmoyishlar").add({ raqam: o.raqam, sana: o.sana, izoh: o.izoh || "", tuman: o.tuman || "", deleted: !!o.deleted, hujjatFayl: o.hujjatFayl || null, materiallar: o.materiallar || [] }); })
           .concat(data.kirimlar.map(function (r) { return dbHandle.collection("kirimlar").add({ farmoyishId: r.farmoyishId, sana: r.sana, hujjat: r.hujjat || "", deleted: !!r.deleted, materiallar: r.materiallar || [] }); }))
           .concat(materialTurlari.map(function (m) { return dbHandle.collection("materialTurlari").add({ nomi: m.nomi, birlik: m.birlik || "m" }); }))
         );
@@ -1115,8 +1295,8 @@
     var statusEl = document.getElementById("storageStatus");
     if (statusEl) {
       if (storageMode === "viewer") statusEl.innerHTML = '\uD83D\uDC41 <strong>Kuzatuv rejimi</strong><br>Faqat ko\'rish mumkin.';
-      else if (storageMode === "shared") statusEl.innerHTML = '🟢 <strong>Jamoaviy saqlash</strong><br>Ma\'lumot serverda, real vaqtda ulashiladi.';
-      else if (storageMode === "local") statusEl.innerHTML = '🟡 <strong>Faqat shu brauzerda</strong><br>"Zaxira nusxa" bo\'limidan muntazam yuklab oling.';
+      else if (storageMode === "shared") statusEl.innerHTML = '<i class="sdot ok"></i> <strong>Jamoaviy saqlash</strong><br>Ma\'lumot serverda, real vaqtda ulashiladi.';
+      else if (storageMode === "local") statusEl.innerHTML = '<i class="sdot warn"></i> <strong>Faqat shu brauzerda</strong><br>"Zaxira nusxa" bo\'limidan muntazam yuklab oling.';
       else statusEl.innerHTML = 'Saqlash rejimi aniqlanmoqda...';
     }
     var main = document.getElementById("mainContent");
@@ -1147,12 +1327,36 @@
     var doneCount = orders.filter(function (o) { return orderStatus(o).label === "Bajarildi"; }).length;
     var inProgressCount = orders.filter(function (o) { return orderStatus(o).label === "Jarayonda"; }).length;
 
-    var summaryHtml = '<div class="summary-strip">' +
-      summaryCell("Farmoyishlar", orders.length, "ta") +
-      summaryCell("Bajarilgan", doneCount, "ta") +
-      summaryCell("Jarayonda", inProgressCount, "ta") +
-      summaryCell("Kirim hujjatlari", state.receipts.length, "ta") +
+    var waitCount = orders.length - doneCount - inProgressCount;
+    var avgAll = orders.length ? Math.round(orders.reduce(function (s, o) { return s + orderAvgPct(o); }, 0) / orders.length) : 0;
+    var heroHtml = '<div class="hero"><div class="hero-text"><span class="hero-kicker">Kabel Ombori</span><h1>Demontaj nazorati</h1>' +
+      '<p>Demontaj qilingan materiallar farmoyishlar bo\'yicha qancha omborga kirim bo\'lganini shu yerda kuzatasiz.</p></div>' +
+      '<svg class="hero-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><ellipse cx="60" cy="24" rx="40" ry="12"/><ellipse cx="60" cy="96" rx="40" ry="12"/><path d="M20 24v72M100 24v72"/><path d="M34 40c16 8 36 8 52 0M34 58c16 8 36 8 52 0M34 76c16 8 36 8 52 0"/></svg><div class="hero-ring" style="--p:' + avgAll + '"><div><b>' + avgAll + '%</b><small>bajarilish</small></div></div></div>';
+    function statCard(ico, cls, label, val, cap) {
+      return '<div class="stat-card"><span class="stat-ico ' + cls + '">' + ico + '</span><div><div class="stat-val">' + val + '</div><div class="stat-label">' + label + '</div><div class="stat-cap">' + cap + '</div></div></div>';
+    }
+    var summaryHtml = '<div class="stat-grid">' +
+      statCard(svgi("file", 24), "c-blue", "Jami farmoyishlar", orders.length, "faol farmoyishlar soni") +
+      statCard(svgi("check", 24), "c-green", "Bajarilgan", doneCount, "barcha material kirim bo\'lgan") +
+      statCard(svgi("clock", 24), "c-amber", "Jarayonda", inProgressCount, "qisman kirim bo\'lgan") +
+      statCard(svgi("receipt", 24), "c-violet", "Kirim hujjatlari", activeReceipts().length, "qayd etilgan kirimlar") +
       '</div>';
+    var tumanKeys = TUMANLAR.slice(); if (orders.some(function (o) { return tumanOf(o) === NOMALUM; })) tumanKeys.push(NOMALUM);
+    var tumanCards = tumanKeys.map(function (t) {
+      var list = orders.filter(function (o) { return tumanOf(o) === t; });
+      var d = list.filter(function (o) { return orderStatus(o).label === "Bajarildi"; }).length;
+      var pct = list.length ? Math.round(list.reduce(function (s, o) { return s + orderAvgPct(o); }, 0) / list.length) : 0;
+      return '<button type="button" class="tuman-card' + (t === NOMALUM ? ' unk' : '') + '" data-goto-tuman="' + esc(t) + '">' +
+        '<span class="tuman-name">' + svgi("pin", 15) + ' ' + esc(t) + '</span><span class="tuman-count">' + list.length + '<small> ta farmoyish</small></span>' +
+        '<span class="tuman-meta">' + d + ' tasi bajarilgan</span>' + progressCell(pct, 100) + '</button>';
+    }).join("");
+    var tumanBlock = block("Tumanlar bo'yicha holat", "Tumanni bosing \u2014 shu tumandagi farmoyishlar ochiladi", '<div class="tuman-grid">' + tumanCards + '</div>');
+    var stepsBlock = block("Qanday ishlaydi?", "3 ta oddiy qadam",
+      '<div class="steps">' +
+      '<button class="step" data-goto="materials"><b>1</b><span>Materiallar</span><small>Kabel va boshqa material turlarini kiriting</small></button>' +
+      '<button class="step" data-goto="orders"><b>2</b><span>Farmoyish</span><small>Raqam, tuman va reja miqdorini yozing</small></button>' +
+      '<button class="step" data-goto="receipts"><b>3</b><span>Kirim</span><small>Omborga kelgan materialni qayd eting</small></button>' +
+      '</div>');
 
     var byMaterial = materialSummary();
     var materialBlock = byMaterial.length ?
@@ -1171,10 +1375,11 @@
       }).join("") + '</tbody></table>'
       : emptyState("Hali birorta kirim qayd etilmagan.", "Kirim qo'shish", "receipts");
 
-    return pageHead("Bosh sahifa", "Barcha farmoyishlar bo'yicha demontaj va kirim holatining umumiy ko'rinishi.") +
-      summaryHtml +
+    return heroHtml +
+      summaryHtml + tumanBlock +
       block("Material turlari bo'yicha jamlanma", "Barcha farmoyishlardan yig'ilgan reja va kirim", materialBlock) +
-      block("So'nggi kirim hujjatlari", "Oxirgi qayd etilgan 8 ta hujjat", recentBlock);
+      block("So'nggi kirim hujjatlari", "Oxirgi qayd etilgan 8 ta hujjat", recentBlock) +
+      stepsBlock;
   }
 
   // ---------- Materials ----------
@@ -1206,7 +1411,7 @@
   // ---------- Orders (Farmoyishlar) ----------
   function resetOrderForm() {
     state.editingOrderId = null;
-    state.orderFormMeta = { raqam: "", sana: todayISO(), izoh: "" };
+    state.orderFormMeta = { raqam: "", sana: todayISO(), izoh: "", tuman: "" };
     state.orderFormRows = [{ nomi: "", miqdor: "" }];
   }
 
@@ -1248,8 +1453,9 @@
               '<div class="field"><label for="orderRaqam">Farmoyish raqami</label><input class="mono" id="orderRaqam" placeholder="masalan: 101" value="' + esc(meta.raqam) + '" required></div>' +
               '<div class="field"><label for="orderSana">Chiqarilgan sana</label><input class="mono" id="orderSana" type="date" value="' + esc(meta.sana || todayISO()) + '" required></div>' +
             '</div>' +
+            '<div class="form-row" style="grid-template-columns:1fr;"><div class="field"><label for="orderTuman">Tuman</label><select id="orderTuman">' + tumanOptionsHtml(meta.tuman) + '</select></div></div>' +
             '<div class="form-row" style="grid-template-columns:1fr;">' +
-              '<div class="field"><label for="orderIzoh">Izoh (masalan, hudud)</label><input id="orderIzoh" placeholder="masalan: Chilonzor tumani" value="' + esc(meta.izoh) + '"></div>' +
+              '<div class="field"><label for="orderIzoh">Izoh (ixtiyoriy)</label><input id="orderIzoh" placeholder="masalan: qo\'shimcha ma\'lumot" value="' + esc(meta.izoh) + '"></div>' +
             '</div>' +
             '<div class="form-row" style="grid-template-columns:1fr;">' +
               '<div class="field"><label for="orderPdf">Tasdiqlovchi hujjat (muhrlangan PDF)</label>' +
@@ -1270,7 +1476,7 @@
             '</div>' +
             '<div class="form-actions" style="margin-top:10px;"><button type="submit" class="btn primary">' + (state.editingOrderId ? "O'zgarishlarni saqlash" : "Farmoyishni saqlash") + '</button>' +
             (state.editingOrderId ? '<button type="button" class="btn ghost" id="cancelOrderEdit">Bekor qilish</button>' : '') +
-            (state.editingOrderId ? '<button type="button" class="btn" id="orderTgSend"' + (TELEGRAM_RELAY_URL ? '' : ' disabled') + ' title="Saqlangan farmoyishni (tanlangan PDF bilan) Telegramga yangi xabar qilib yuborish">\uD83D\uDCE4 Telegramga yuborish</button>' : '') +
+            (state.editingOrderId ? '<button type="button" class="btn" id="orderTgSend"' + (TELEGRAM_RELAY_URL ? '' : ' disabled') + ' title="Saqlangan farmoyishni (tanlangan PDF bilan) Telegramga yangi xabar qilib yuborish">' + svgi("send", 15) + ' Telegramga yuborish</button>' : '') +
             '</div>' +
           '</form></div>';
       }
@@ -1278,11 +1484,16 @@
 
     var q = state.orderSearch.trim().toLowerCase();
     var orders = activeOrders().filter(function (o) {
+      if (state.orderTuman && tumanOf(o) !== state.orderTuman) return false;
       if (!q) return true;
       return (o.raqam || "").toLowerCase().indexOf(q) > -1 || (o.izoh || "").toLowerCase().indexOf(q) > -1;
     }).sort(function (a, b) { var c = compareRaqam(a, b); return state.orderSortDir === "asc" ? c : -c; });
 
-    var searchHtml = '<div class="filters">' +
+    var tumanBar = '<div class="tuman-bar">' + [""].concat(TUMANLAR).concat([NOMALUM]).map(function (t) {
+      var n = activeOrders().filter(function (o) { return !t || tumanOf(o) === t; }).length;
+      return '<button type="button" class="tuman-pill' + (state.orderTuman === t ? ' active' : '') + '" data-tuman-filter="' + esc(t) + '">' + esc(t || "Barchasi") + ' <b>' + n + '</b></button>';
+    }).join("") + '</div>';
+    var searchHtml = tumanBar + '<div class="filters">' +
       '<input type="text" id="orderSearch" placeholder="Farmoyish raqami yoki izoh bo\'yicha qidirish..." value="' + esc(state.orderSearch) + '" style="min-width:220px;">' +
       '<button class="btn small" id="orderSortToggle" title="Raqam bo\'yicha saralash yo\'nalishi">Raqam: ' + (state.orderSortDir === "asc" ? "pastdan tepaga ↑" : "tepadan pastga ↓") + '</button>' +
       '<span class="view-toggle"><button data-order-view="list" class="' + (state.orderViewMode === "list" ? "active" : "") + '">Ro\'yxat</button><button data-order-view="grid" class="' + (state.orderViewMode === "grid" ? "active" : "") + '">Katakcha</button></span>' +
@@ -1297,6 +1508,7 @@
         var selected = state.orderGridSelected === o.id;
         return '<button type="button" class="order-tile ' + (selected ? "selected" : "status-" + status.cls) + '" title="' + esc(o.izoh || "") + '" data-grid-order="' + o.id + '">' +
           '<span class="order-tile-num">' + esc(o.raqam) + '</span>' +
+          '<span class="order-tile-tuman">' + esc(tumanOf(o)) + '</span>' +
           '<span class="order-tile-foot"><span class="badge ' + (selected ? "" : status.cls) + '">' + status.label + '</span></span>' +
         '</button>';
       }).join("");
@@ -1306,7 +1518,7 @@
         var status2 = orderStatus(sel);
         detailPanel = '<div class="card order-detail-panel">' +
           '<div class="block-title" style="margin-bottom:14px;">' +
-            '<h2><strong>' + orderLabel(sel.raqam) + '</strong> — ' + fmtDate(sel.sana) + (sel.izoh ? ' — ' + esc(sel.izoh) : '') + ' <span class="badge ' + status2.cls + '">' + status2.label + '</span></h2>' +
+            '<h2><strong>' + orderLabel(sel.raqam) + '</strong> — ' + fmtDate(sel.sana) + ' — ' + esc(tumanOf(sel)) + (sel.izoh ? ' — ' + esc(sel.izoh) : '') + ' <span class="badge ' + status2.cls + '">' + status2.label + '</span></h2>' +
             '<div class="row-actions">' +
               (sel.hujjatFayl ? '<a class="btn ghost small icon-btn" title="PDF-ni ko\'rish" href="/_blob/' + esc(sel.hujjatFayl) + '" target="_blank" rel="noopener">' + iconPdf() + '</a>' : '') +
               '<button class="btn ghost small icon-btn" title="Ushbu farmoyish uchun kirim qo\'shish" data-quick-receipt="' + sel.id + '">' + iconPlus() + '</button>' +
@@ -1320,13 +1532,14 @@
       }
       listHtml = '<div class="order-grid-wrap' + (sel ? " split" : "") + '"><div class="order-grid">' + tiles + '</div>' + detailPanel + '</div>';
     } else {
-      listHtml = '<table class="ledger"><thead><tr><th>Farmoyish</th><th>Sana</th><th>Izoh</th><th>Bajarilishi</th><th>Holat</th><th></th></tr></thead><tbody>' +
+      listHtml = '<table class="ledger"><thead><tr><th>Farmoyish</th><th>Sana</th><th>Tuman</th><th>Izoh</th><th>Bajarilishi</th><th>Holat</th><th></th></tr></thead><tbody>' +
         orders.map(function (o) {
           var status = orderStatus(o);
           var pct = orderAvgPct(o);
           return '<tr>' +
             '<td class="num"><strong>' + orderLabel(o.raqam) + '</strong></td>' +
             '<td class="num">' + fmtDate(o.sana) + '</td>' +
+            '<td>' + tumanChip(o) + '</td>' +
             '<td>' + esc(o.izoh || "—") + '</td>' +
             '<td>' + progressCell(pct, 100) + '</td>' +
             '<td><span class="badge ' + status.cls + '">' + status.label + '</span></td>' +
@@ -1334,14 +1547,14 @@
               (o.hujjatFayl ? '<a class="btn ghost small icon-btn" title="Tasdiqlovchi PDF-ni ko\'rish" href="/_blob/' + esc(o.hujjatFayl) + '" target="_blank" rel="noopener">' + iconPdf() + '</a>' : '') +
               '<button class="btn ghost small icon-btn" title="Ushbu farmoyish uchun kirim qo\'shish" data-quick-receipt="' + o.id + '">' + iconPlus() + '</button><button class="btn ghost small icon-btn" title="PDF hisobot yuklab olish" data-pdf-order="' + o.id + '">' + iconDownload() + '</button><button class="btn ghost small icon-btn" title="Tahrirlash" data-edit-order="' + o.id + '">' + iconPencil() + '</button><button class="btn ghost small icon-btn danger-icon" title="Savatga tashlash" data-trash-order="' + o.id + '">' + iconTrash() + '</button></div></td>' +
           '</tr>' +
-          '<tr><td colspan="6" style="border-top:none;padding-top:0;">' +
+          '<tr><td colspan="7" style="border-top:none;padding-top:0;">' +
             '<details class="detail-toggle"><summary>Batafsil ko\'rish</summary><div class="sub-table">' + orderDetailBody(o) + '</div></details>' +
           '</td></tr>';
         }).join("") + '</tbody></table>';
     }
 
     var trashed = trashedOrders();
-    var trashHtml = '<details class="trash-panel"><summary>🗑 Savat (' + trashed.length + ')</summary>';
+    var trashHtml = '<details class="trash-panel"><summary>' + svgi("trash", 14) + ' Savat (' + trashed.length + ')</summary>';
     if (trashed.length) {
       trashHtml += '<table class="ledger" style="margin-top:10px;"><thead><tr><th>Farmoyish</th><th>Sana</th><th>Izoh</th><th></th></tr></thead><tbody>' +
         trashed.map(function (o) {
@@ -1464,7 +1677,7 @@
       : emptyState("Ushbu filtrga mos kirim topilmadi.", "Filtrlarni tozalash", "receipts");
 
     var trashedR = trashedReceipts();
-    var trashHtml = '<details class="trash-panel"><summary>🗑 Savat (' + trashedR.length + ')</summary>';
+    var trashHtml = '<details class="trash-panel"><summary>' + svgi("trash", 14) + ' Savat (' + trashedR.length + ')</summary>';
     if (trashedR.length) {
       trashHtml += '<table class="ledger" style="margin-top:10px;"><thead><tr><th>Sana</th><th>Farmoyish</th><th>Hujjat</th><th>Materiallar</th><th></th></tr></thead><tbody>' +
         trashedR.map(function (r) {
@@ -1533,10 +1746,10 @@
       '<div class="card"><p style="margin-top:0;color:var(--muted);font-size:13.5px;"><strong style="color:var(--ink);">Excel uchun.</strong> Barcha ma\'lumotlarni Excel (.xlsx) fayl qilib yuklab oling — ichida "Farmoyishlar" va "Kirimlar" nomli ikkita alohida varaq bo\'ladi. Faylni Excel\'da yoki Google Sheets\'da to\'g\'ridan-to\'g\'ri ochish mumkin.</p>' +
         '<div class="backup-actions"><button class="btn" id="exportExcelBtn">Excel (.xlsx) qilib yuklab olish</button></div></div>' +
       '<div class="card"><p style="margin-top:0;color:var(--muted);font-size:13.5px;"><strong style="color:var(--ink);">Telegram ulanishi.</strong> ' +
-        (TELEGRAM_RELAY_URL ? "🟢 Ulanish manzili kiritilgan. Sinov xabari yuborib tekshiring." : "🟡 Hali ulanmagan — TELEGRAM_RELAY_URL bo'sh. Sozlash yo'riqnomasiga qarang.") +
+        (TELEGRAM_RELAY_URL ? "<i class='sdot ok'></i> Ulanish manzili kiritilgan. Sinov xabari yuborib tekshiring." : "<i class='sdot warn'></i> Hali ulanmagan — TELEGRAM_RELAY_URL bo'sh. Sozlash yo'riqnomasiga qarang.") +
         '</p><div class="backup-actions"><button class="btn" id="telegramTestBtn"' + (TELEGRAM_RELAY_URL ? "" : " disabled") + '>Telegram\'ni sinab ko\'rish</button>' +
-        '<button class="btn" id="telegramBackupBtn"' + (TELEGRAM_RELAY_URL ? "" : " disabled") + '>\uD83D\uDCE4 Zaxirani Telegramga yuborish</button>' +
-        '<button class="btn" id="telegramRestoreBtn"' + (TELEGRAM_RELAY_URL ? "" : " disabled") + '>\uD83D\uDCE5 Telegramdan oxirgi zaxirani tiklash</button></div>' +
+        '<button class="btn" id="telegramBackupBtn"' + (TELEGRAM_RELAY_URL ? "" : " disabled") + '>' + svgi("send", 15) + ' Zaxirani Telegramga yuborish</button>' +
+        '<button class="btn" id="telegramRestoreBtn"' + (TELEGRAM_RELAY_URL ? "" : " disabled") + '>' + svgi("inbox", 15) + ' Telegramdan oxirgi zaxirani tiklash</button></div>' +
         '<p style="margin:12px 0 0;color:var(--muted);font-size:12.5px;">Har bir o\'zgarishdan taxminan 1 daqiqa keyin zaxira (.json) avtomatik Telegramga yuboriladi.</p></div>' +
       accessCardHtml() + '<div class="danger-zone"><h3>Barcha ma\'lumotni o\'chirish</h3><p>Bu amal savatdagilar bilan birga barchasini butunlay o\'chiradi. Oldin zaxira nusxa oling.</p>' +
         '<button class="btn danger-outline" id="wipeBtn">Hammasini o\'chirish</button></div>';
@@ -1577,6 +1790,7 @@
 
     doc.setFont("helvetica", "normal"); doc.setFontSize(11);
     doc.text("Sana: " + fmtDate(o.sana), 14, y); y += 6;
+    doc.text("Tuman: " + tumanOf(o), 14, y); y += 6;
     if (o.izoh) { doc.text("Izoh: " + o.izoh, 14, y); y += 6; }
     doc.text("Holat: " + orderStatus(o).label, 14, y); y += 10;
 
@@ -1654,15 +1868,15 @@
   function doExportExcel() {
     if (typeof XLSX === "undefined") { showToast("Excel kutubxonasi yuklanmadi. Internetni tekshirib, sahifani yangilang."); return; }
 
-    var orderRows = [["Farmoyish", "Sana", "Izoh", "Material", "Reja", "Birlik", "Kirim", "Qoldiq", "Holat"]];
+    var orderRows = [["Farmoyish", "Sana", "Tuman", "Izoh", "Material", "Reja", "Birlik", "Kirim", "Qoldiq", "Holat"]];
     activeOrders().slice().sort(function (a, b) { return (a.sana || "").localeCompare(b.sana || ""); }).forEach(function (o) {
       var progress = orderMaterialProgress(o);
       var status = orderStatus(o).label;
       if (!progress.length) {
-        orderRows.push([o.raqam + "-farmoyish", fmtDate(o.sana), o.izoh || "", "", "", "", "", "", status]);
+        orderRows.push([o.raqam + "-farmoyish", fmtDate(o.sana), tumanOf(o), o.izoh || "", "", "", "", "", "", status]);
       } else {
         progress.forEach(function (p) {
-          orderRows.push([o.raqam + "-farmoyish", fmtDate(o.sana), o.izoh || "", p.nomi, p.reja, unitLabel(p.birlik), p.kirim, p.qoldiq, status]);
+          orderRows.push([o.raqam + "-farmoyish", fmtDate(o.sana), tumanOf(o), o.izoh || "", p.nomi, p.reja, unitLabel(p.birlik), p.kirim, p.qoldiq, status]);
         });
       }
     });
@@ -1754,6 +1968,9 @@
           orderSearchInput.setSelectionRange(pos, pos);
         }
       }
+      document.querySelectorAll("[data-tuman-filter]").forEach(function (b) {
+        b.addEventListener("click", function () { state.orderTuman = b.getAttribute("data-tuman-filter"); render(); });
+      });
       var toggleBtn = document.getElementById("toggleOrderForm");
       if (toggleBtn) toggleBtn.addEventListener("click", function () {
         if (state.showOrderForm) { state.showOrderForm = false; resetOrderForm(); }
@@ -1838,6 +2055,7 @@
           var raqam = document.getElementById("orderRaqam").value.trim();
           var sana = document.getElementById("orderSana").value;
           var izoh = document.getElementById("orderIzoh").value.trim();
+          var tuman = document.getElementById("orderTuman").value;
           var materiallar = state.orderFormRows
             .filter(function (r) { return r.nomi && Number(r.miqdor) > 0; })
             .map(function (r) { var mt = getMaterialTypeByName(r.nomi); return { id: uid(), nomi: r.nomi, miqdor: Number(r.miqdor), birlik: mt ? mt.birlik : "m" }; });
@@ -1851,7 +2069,7 @@
           var oldAssetId = editingOrderNow ? editingOrderNow.hujjatFayl : null;
 
           function finalizeSave(hujjatFayl, includeHujjatFayl) {
-            var data = { raqam: raqam, sana: sana, izoh: izoh, materiallar: materiallar };
+            var data = { raqam: raqam, sana: sana, izoh: izoh, tuman: tuman, materiallar: materiallar };
             if (includeHujjatFayl) data.hujjatFayl = hujjatFayl;
             var wasEditingId = state.editingOrderId;
             var task = wasEditingId ? updateOrderRecord(wasEditingId, data) : addOrderRecord(Object.assign({ deleted: false, hujjatFayl: hujjatFayl || null }, data));
@@ -1859,7 +2077,7 @@
               if (oldAssetId && (pdfFile || wantsRemove) && assetsHandle) { assetsHandle.delete(oldAssetId).catch(function () {}); }
               if (TELEGRAM_RELAY_URL) {
                 var tgOrderId = wasEditingId || (ref && ref.id);
-                var snapshot = { id: tgOrderId, raqam: raqam, sana: sana, izoh: izoh, materiallar: materiallar };
+                var snapshot = { id: tgOrderId, raqam: raqam, sana: sana, izoh: izoh, tuman: tuman, materiallar: materiallar };
                 var tgText = orderTelegramText(snapshot);
                 if (!wasEditingId || pdfFile) {
                   sendToTelegramRelay(pdfFile, { action: "order", orderId: tgOrderId, raqam: raqam, text: tgText });
@@ -1900,7 +2118,7 @@
           var o = getOrderById(btn.dataset.editOrder);
           if (!o) return;
           state.editingOrderId = o.id;
-          state.orderFormMeta = { raqam: o.raqam, sana: o.sana, izoh: o.izoh || "" };
+          state.orderFormMeta = { raqam: o.raqam, sana: o.sana, izoh: o.izoh || "", tuman: o.tuman || "" };
           state.orderFormRows = (o.materiallar || []).map(function (m) { return { nomi: m.nomi, miqdor: String(m.miqdor) }; });
           if (!state.orderFormRows.length) state.orderFormRows = [{ nomi: "", miqdor: "" }];
           state.showOrderForm = true;
@@ -2163,27 +2381,8 @@
 
   function showApp() {
     document.body.classList.toggle("viewer", userRole === "viewer");
-    document.getElementById("loginScreen").classList.add("app-hidden");
     document.getElementById("appShell").classList.remove("app-hidden");
   }
-
-  var loginForm = document.getElementById("loginForm");
-  loginForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var u = document.getElementById("loginUser").value.trim().toLowerCase();
-    var p = document.getElementById("loginPass").value;
-    var errBox = document.getElementById("loginError");
-    var found = USERS.find(function (x) { return x.login === u && x.pass === p; });
-    if (found) {
-      userRole = found.role;
-      setAuthRole(found.role === "admin" ? "admin" : null); // kuzatuvchi kirishi eslab qolinmaydi
-      errBox.classList.remove("show");
-      showApp();
-      initApp();
-    } else {
-      errBox.classList.add("show");
-    }
-  });
 
   // Kuzatuvchi uchun himoya: yozish tugmalari bosilsa ham ishlamaydi
   document.addEventListener("click", function (e) {
@@ -2199,12 +2398,71 @@
   });
 
   initTelegramMiniApp();
-  var savedRole = getAuthRole();
-  if (savedRole) {
-    userRole = savedRole;
-    showApp();
-    initApp();
+  // ---- Raqamlar 0 dan sanab chiqadi ----
+  var COUNT_SEL = ".stat-val,.tuman-count,.hero-ring b,.pct,.tuman-pill b,td.num.right,.summary-cell .value";
+  var lastCountKey = "";
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var NFP = new Intl.NumberFormat("uz-UZ").formatToParts(1234567.5);
+  var GRP = (NFP.filter(function (x) { return x.type === "group"; })[0] || { value: " " }).value;
+  var DECS = (NFP.filter(function (x) { return x.type === "decimal"; })[0] || { value: "," }).value;
+  function parseLocalNum(str) {
+    var t = str.split(GRP).join("").replace(/[\s\u00a0\u202f]/g, "");
+    return parseFloat(DECS === "." ? t : t.split(DECS).join("."));
   }
+  function fmtCount(v, dec) { return v.toLocaleString("uz-UZ", { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+  function runCounts() {
+    var main = document.getElementById("mainContent");
+    if (!main) return;
+    var bars = main.querySelectorAll(".bar-fill");
+    bars.forEach(function (b) { b._w = b.style.width; b.style.transition = "none"; b.style.width = "0%"; });
+    void main.offsetWidth;
+    bars.forEach(function (b) { b.style.transition = "width 1.3s cubic-bezier(.2,.8,.2,1)"; b.style.width = b._w; });
+    var n = 0;
+    main.querySelectorAll(COUNT_SEL).forEach(function (el) {
+      if (n++ > 180) return;
+      var node = el.firstChild;
+      if (!node || node.nodeType !== 3) return;
+      var m = /^(\s*)(\d(?:[\d.,\u00a0\u202f ]*\d)?)([\s\S]*)$/.exec(node.data);
+      if (!m) return;
+      var target = parseLocalNum(m[2]);
+      if (!isFinite(target) || target <= 0) return;
+      var di = m[2].lastIndexOf(DECS), dec = di > -1 ? m[2].length - di - 1 : 0;
+      var ring = el.closest(".hero-ring"), t0 = performance.now(), finalText = node.data;
+      node.data = m[1] + fmtCount(0, dec) + m[3];
+      if (ring) ring.style.setProperty("--p", 0);
+      (function step(t) {
+        var p = Math.min(1, (t - t0) / 1300), v = target * (1 - Math.pow(1 - p, 3));
+        if (p < 1) {
+          node.data = m[1] + fmtCount(dec ? v : Math.round(v), dec) + m[3];
+          if (ring) ring.style.setProperty("--p", v);
+          requestAnimationFrame(step);
+        } else {
+          node.data = finalText;
+          if (ring) ring.style.setProperty("--p", target);
+        }
+      })(t0);
+    });
+  }
+  var mainEl = document.getElementById("mainContent");
+  if (mainEl && !reduceMotion && window.MutationObserver) {
+    new MutationObserver(function () {
+      var k = state.view + "|" + state.orders.length + "|" + state.receipts.length + "|" + state.materialTypes.length;
+      if (k === lastCountKey) return;
+      lastCountKey = k;
+      runCounts();
+    }).observe(mainEl, { childList: true });
+  }
+
+  // Login yo'q: ilova to'g'ridan-to'g'ri ochiladi
+  userRole = "admin";
+  showApp();
+  initApp();
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("[data-goto-tuman]");
+    if (!b) return;
+    state.orderTuman = b.getAttribute("data-goto-tuman");
+    setView("orders");
+  });
 })();
 </script>
 </body>
